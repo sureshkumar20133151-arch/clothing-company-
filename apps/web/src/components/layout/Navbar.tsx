@@ -89,8 +89,8 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links (Exact from User Screenshot) */}
-          <nav className="hidden lg:flex items-center space-x-7 text-[13px] font-semibold text-gray-800">
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center space-x-7 text-[13px] font-medium tracking-wide text-stone-800">
             {/* Home */}
             <Link
               href="/"
@@ -275,10 +275,10 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* 2. Slim Maroon Banner strip right under the navbar (Exact from Naachiyars Screenshot) */}
-        <div className="bg-[#6b1426] text-white text-center py-2 px-4 shadow-inner">
-          <p className="text-xs sm:text-sm font-medium tracking-wide">
-            Prepaid orders only. 100% secure payments
+        {/* 2. Slim Maroon Announcement Strip */}
+        <div className="bg-[#6B1426] text-white text-center py-2 px-4">
+          <p className="text-[11px] sm:text-xs font-medium tracking-[0.08em] uppercase text-stone-100">
+            Prepaid orders only • 100% secure payments • Free shipping above ₹1,499
           </p>
         </div>
 

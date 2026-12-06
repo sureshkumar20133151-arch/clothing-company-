@@ -1,46 +1,31 @@
 "use client";
 
-import React, { useState } from "react";
-import { MessageCircle, X } from "lucide-react";
+import React from "react";
+import { MessageCircle } from "lucide-react";
 
 export function FloatingWhatsApp() {
-  const [tooltipVisible, setTooltipVisible] = useState(true);
-
   const phoneNumber = "919876543210";
   const defaultMessage = encodeURIComponent(
-    "Namaste! 🙏 I'm visiting Indigo & Thread online store. I would like to know more about your Handloom Saree and Kurta collections."
+    "Namaste! I'm visiting the NAACHIYARS online store and would like assistance with your saree and textile collections."
   );
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-end gap-3 pointer-events-auto">
-      {/* Tooltip speech bubble */}
-      {tooltipVisible && (
-        <div className="hidden sm:flex items-center gap-2 bg-white text-indigo-950 text-xs font-medium py-2 px-3.5 rounded-2xl shadow-xl border border-kora-300 animate-bounce duration-1000">
-          <span>Need help styling or sizing? Chat with us!</span>
-          <button
-            onClick={() => setTooltipVisible(false)}
-            className="text-indigo-900/40 hover:text-indigo-900 transition ml-1"
-            aria-label="Dismiss message"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
-
-      {/* Floating Button */}
+    <div className="fixed bottom-6 right-6 z-40">
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className="group relative flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
+        title="Stylist & Order Support on WhatsApp"
+        className="group flex items-center gap-2.5 bg-[#1A0B0E] hover:bg-[#780016] text-white pl-3.5 pr-4 py-2.5 rounded-full shadow-lg border border-white/15 transition-all duration-300 hover:shadow-xl"
       >
-        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
+        <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[#25D366] text-white shrink-0">
+          <MessageCircle className="w-4 h-4 fill-white" />
         </span>
-        <MessageCircle className="w-7 h-7 fill-white" />
+        <span className="hidden sm:inline text-xs font-medium tracking-wide">
+          Stylist Help
+        </span>
       </a>
     </div>
   );
